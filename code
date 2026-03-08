@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int studentIDs[100];
+    int studentMarks[100];
+    int totalStudents = 0;
+    int choice;
+
+    while (true)
+    {
+        cout << "\n===== Student Record System =====\n";
+        cout << "1. Add Student\n";
+        cout << "2. View Students\n";
+        cout << "3. Search Student\n";
+        cout << "4. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            cout << "Enter Student ID: ";
+            cin >> studentIDs[totalStudents];
+
+            cout << "Enter Student Marks: ";
+            cin >> studentMarks[totalStudents];
+
+            totalStudents++;
+            cout << "Student Added Successfully\n";
+        }
+
+        else if (choice == 2)
+        {
+            if (totalStudents == 0)
+            {
+                cout << "No records found\n";
+            }
+            else
+            {
+                for (int index = 0; index < totalStudents; index++)
+                {
+                    cout << "ID: " << studentIDs[index]
+                         << "  Marks: " << studentMarks[index] << endl;
+                }
+            }
+        }
+
+        else if (choice == 3)
+        {
+            int searchID;
+            bool found = false;
+
+            cout << "Enter Student ID to search: ";
+            cin >> searchID;
+
+            for (int index = 0; index < totalStudents; index++)
+            {
+                if (studentIDs[index] == searchID)
+                {
+                    cout << "Student Found\n";
+                    cout << "Marks: " << studentMarks[index] << endl;
+                    found = true;
+                }
+            }
+
+            if (found == false)
+            {
+                cout << "Student not found\n";
+            }
+        }
+
+        else if (choice == 4)
+        {
+            cout << "Program Ended\n";
+            break;
+        }
+
+        else
+        {
+            cout << "Invalid Choice\n";
+        }
+    }
+
+    return 0;
+}
